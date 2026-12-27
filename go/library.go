@@ -112,7 +112,11 @@ func bind(a *api, h uintptr) (err error) {
 
 // dispatch is the C callback: it hands the text to the handler registered
 // under user, and returns 0 (stop) when the handler says so.
-func dispatch(text *byte, user uintptr) int32 {
+//
+// C declares the result as int; it is returned as a uintptr because Windows
+// callbacks must return exactly one uintptr-sized value. C reads the int from
+// the low half of the same register, on x86-64 and arm64 alike.
+func dispatch(text *byte, user uintptr) uintptr {
 	h, ok := handlers.Load(user)
 	if !ok {
 		return 1
