@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>BitLakeLab.Cav.Runtime</RootNamespace>
+
+    <PackageId>BitLakeLab.Cav.Runtime</PackageId>
+    <Version>0.3.0</Version>
+    <Authors>Bit Lake Lab</Authors>
+    <Company>Bit Lake Lab LLC</Company>
+    <Copyright>Copyright 2026 Bit Lake Lab LLC</Copyright>
+    <Description>The CAV Runtime for .NET: AI models on the user's own machine. Models named by their catalog id are downloaded from their publisher, checked, converted and cached, then run on the CPU or GPU. Includes the runtime library for Windows x64, macOS arm64 and Linux x64 and arm64.</Description>
+    <PackageTags>ai;llm;on-device;local;inference;chat;embeddings;speech</PackageTags>
+    <PackageProjectUrl>https://github.com/Bit-Lake-Lab/cav-runtime-sdks</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Bit-Lake-Lab/cav-runtime-sdks</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- The code is Apache-2.0, the runtime binaries are not: one file says both. -->
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <IncludeSymbols>false</IncludeSymbols>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <RepoRoot>$(MSBuildThisFileDirectory)../../../</RepoRoot>
+    <NativesDir>$(RepoRoot)natives/</NativesDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="$(RepoRoot)LICENSE-BINARIES.md" Pack="true" PackagePath="/" />
+    <!-- scripts/write-dotnet-license.py writes it; check-versions.py checks it is current. -->
+    <None Include="../../LICENSE.md" Pack="true" PackagePath="/" />
+    <!-- The runtime library of each platform, where NuGet and the .NET host look for it. -->
+    <None Include="$(NativesDir)darwin-arm64/libmesh_ffi.dylib" Condition="Exists('$(NativesDir)darwin-arm64/libmesh_ffi.dylib')" Pack="true" PackagePath="runtimes/osx-arm64/native/" />
+    <None Include="$(NativesDir)linux-x64/libmesh_ffi.so" Condition="Exists('$(NativesDir)linux-x64/libmesh_ffi.so')" Pack="true" PackagePath="runtimes/linux-x64/native/" />
+    <None Include="$(NativesDir)linux-arm64/libmesh_ffi.so" Condition="Exists('$(NativesDir)linux-arm64/libmesh_ffi.so')" Pack="true" PackagePath="runtimes/linux-arm64/native/" />
+    <None Include="$(NativesDir)win32-x64/mesh_ffi.dll" Condition="Exists('$(NativesDir)win32-x64/mesh_ffi.dll')" Pack="true" PackagePath="runtimes/win-x64/native/" />
+  </ItemGroup>
+
+
+</Project>

@@ -1,0 +1,31 @@
+name: nuget
+
+# Pushes the NuGet package of a release that is already out: for a release published before
+# the NUGET_API_KEY secret existed. The package is the very one the release workflow built
+# and tested (its .nupkg is a release asset).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The release, such as v0.3.0"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Download the release's .nupkg
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.nupkg' --dir nupkg
+      - name: Push it
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: dotnet nuget push nupkg/*.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

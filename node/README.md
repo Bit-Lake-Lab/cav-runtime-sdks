@@ -9,7 +9,7 @@ sent to a server.
 npm install @bitlakelab/cav-runtime
 ```
 
-macOS arm64 (13+), Linux x86-64 (glibc 2.28+) and Windows x86-64, Node.js 20+. npm installs
+macOS arm64 (13+), Linux x86-64 and arm64 (glibc 2.28+) and Windows x86-64, Node.js 20+. npm installs
 the runtime library for your platform as `@bitlakelab/cav-runtime-<platform>`.
 
 ## Chat
@@ -75,4 +75,4 @@ The TypeScript code is Apache-2.0. The runtime library in the platform packages 
 proprietary software of Bit Lake Lab, distributed in binary form only (LICENSE-BINARIES.md).
 Each model has its publisher's licence.
 
-Source, issues and the Python and C/C++ SDKs: https://github.com/Bit-Lake-Lab/cav-runtime-sdks
+Source, issues and the SDKs for other languages: https://github.com/Bit-Lake-Lab/cav-runtime-sdks

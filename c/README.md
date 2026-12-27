@@ -11,7 +11,7 @@ AI models on the user's own machine, from C or C++17. Each archive on the
 | `lib/cmake/cav-runtime/` | `find_package(cav-runtime)` gives the target `cav::runtime` |
 | `examples/` | `chat.c` and `chat.cpp`, with their CMakeLists.txt |
 
-Platforms: `darwin-arm64` (macOS 13+), `linux-x64` (glibc 2.28+), `win32-x64`.
+Platforms: `darwin-arm64` (macOS 13+), `linux-x64` and `linux-arm64` (glibc 2.28+), `win32-x64`.
 
 ## CMake
 
