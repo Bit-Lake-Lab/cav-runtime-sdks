@@ -72,7 +72,7 @@ call it through `asyncio.to_thread`.
 ## Licence
 
 The Python code is Apache-2.0. The runtime library inside the wheel is proprietary software of
-Bit Lake Lab, distributed in binary form only ([LICENSE-BINARIES.md](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/LICENSE-BINARIES.md)). Each model has its
+Bit Lake Lab, distributed in binary form only ([LICENSE-BINARIES.md](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/LICENSE-BINARIES.md)). Those terms are still a draft under legal review: until they are final, ask Bit Lake Lab before you redistribute the binaries other than inside these packages. Each model has its
 publisher's licence.
 
 Source, issues and the SDKs for other languages: https://github.com/Bit-Lake-Lab/cav-runtime-sdks
