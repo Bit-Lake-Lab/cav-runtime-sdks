@@ -1,0 +1,183 @@
+name: build
+
+# Every push and pull request builds the packages once (wheels, npm packages, C/C++
+# archives) and tests those very packages on Linux, macOS and Windows, with a real model.
+# A tag v<version> then publishes them: PyPI, npm and a GitHub release.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  TEST_MODEL: smollm-135m
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Versions agree
+        run: python3 scripts/check-versions.py "${GITHUB_REF_NAME}"
+      - name: Runtime libraries
+        run: python3 scripts/fetch-natives.py
+      - name: Python wheels
+        working-directory: python
+        run: |
+          python -m pip install --upgrade build wheel twine
+          python scripts/build_wheels.py
+          python -m twine check --strict dist/*.whl
+      - name: npm packages
+        working-directory: node
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          node scripts/prepare-npm.mjs
+          mkdir -p ../dist/npm
+          npm pack --pack-destination ../dist/npm
+          for d in npm/*/; do (cd "$d" && npm pack --pack-destination ../../../dist/npm); done
+      - name: C/C++ archives
+        run: |
+          sudo apt-get install -y --no-install-recommends llvm >/dev/null
+          python3 scripts/package-c.py --out dist/c
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: |
+            python/dist/*.whl
+            dist/npm/*.tgz
+            dist/c/*
+          if-no-files-found: error
+
+  test:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            platform: linux-x64
+            python: "3.9"
+            node: 20
+          - os: macos-15
+            platform: darwin-arm64
+            python: "3.13"
+            node: 22
+          - os: windows-latest
+            platform: win32-x64
+            python: "3.12"
+            node: 24
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      CAV_RUNTIME_TEST_MODEL: smollm-135m
+      CAV_RUNTIME_TEST_DATA: ${{ github.workspace }}/../cav-data
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Python — install the wheel and run the tests
+        run: |
+          python -m pip install --upgrade pip pytest
+          python -m pip install --no-index --find-links packages/python/dist cav-runtime
+          cd python && python -m pytest -v -p no:cacheprovider --import-mode=importlib tests
+
+      - name: Node — the SDK's tests against the platform package
+        working-directory: node
+        run: |
+          npm ci
+          mkdir -p native
+          tar -xzf ../packages/dist/npm/bitlakelab-cav-runtime-${{ matrix.platform }}-*.tgz -C native --strip-components=1
+          npm test
+
+      - name: Node — install the packages as a user would
+        run: |
+          mkdir -p "$RUNNER_TEMP/npm-user" && cd "$RUNNER_TEMP/npm-user"
+          echo '{"name":"user","private":true}' > package.json
+          npm install --no-audit --no-fund "$GITHUB_WORKSPACE"/packages/dist/npm/bitlakelab-cav-runtime-[0-9]*.tgz "$GITHUB_WORKSPACE"/packages/dist/npm/bitlakelab-cav-runtime-${{ matrix.platform }}-*.tgz
+          cp "$GITHUB_WORKSPACE/node/scripts/smoke.cjs" .
+          node smoke.cjs "$CAV_RUNTIME_TEST_DATA" "$CAV_RUNTIME_TEST_MODEL"
+
+      - name: C and C++ — build the examples with CMake and run them
+        run: |
+          mkdir -p "$RUNNER_TEMP/c" && cd "$RUNNER_TEMP/c"
+          archive=$(ls "$GITHUB_WORKSPACE"/packages/dist/c/cav-runtime-c-*-${{ matrix.platform }}.*)
+          case "$archive" in *.zip) unzip -q "$archive" ;; *) tar -xzf "$archive" ;; esac
+          prefix=$(ls -d "$PWD"/cav-runtime-c-*-${{ matrix.platform }})
+          cmake -S "$prefix/examples" -B build -DCMAKE_PREFIX_PATH="$prefix" -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release
+          bin=build; [ -d build/Release ] && bin=build/Release
+          "$bin/chat_c" "$CAV_RUNTIME_TEST_DATA" "$CAV_RUNTIME_TEST_MODEL"
+          "$bin/chat_cpp" "$CAV_RUNTIME_TEST_DATA" "$CAV_RUNTIME_TEST_MODEL"
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packages
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: PyPI
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: |
+          python -m pip install --upgrade twine
+          python -m twine upload --non-interactive packages/python/dist/*.whl
+      - name: npm (the platform packages first, then the one that depends on them)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          for pkg in packages/dist/npm/bitlakelab-cav-runtime-[a-z]*.tgz; do
+            npm publish "$pkg" --access public --provenance
+          done
+          npm publish packages/dist/npm/bitlakelab-cav-runtime-[0-9]*.tgz --access public --provenance
+      - name: GitHub release
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {if (f) exit} f' CHANGELOG.md > notes.md
+          mkdir -p assets
+          cp packages/dist/c/* packages/python/dist/*.whl assets/
+          (cd assets && sha256sum * > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "cav-runtime $version" --notes-file notes.md assets/*
+        env:
+          GH_TOKEN: ${{ github.token }}
