@@ -9,7 +9,7 @@ sent to a server.
 pip install cav-runtime
 ```
 
-Wheels for macOS arm64 (13+), Linux x86-64 (glibc 2.28+) and Windows x86-64, Python 3.9+.
+Wheels for macOS arm64 (13+), Linux x86-64 and arm64 (glibc 2.28+) and Windows x86-64, Python 3.9+.
 
 ## Chat
 
@@ -74,4 +74,4 @@ The Python code is Apache-2.0. The runtime library inside the wheel is proprieta
 Bit Lake Lab, distributed in binary form only (LICENSE-BINARIES.md). Each model has its
 publisher's licence.
 
-Source, issues and the C/C++ and Node.js SDKs: https://github.com/Bit-Lake-Lab/cav-runtime-sdks
+Source, issues and the SDKs for other languages: https://github.com/Bit-Lake-Lab/cav-runtime-sdks

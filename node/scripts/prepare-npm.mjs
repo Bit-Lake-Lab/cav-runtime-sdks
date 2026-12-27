@@ -19,6 +19,7 @@ const version = main.version;
 const PLATFORMS = {
   "darwin-arm64": { os: "darwin", cpu: "arm64", label: "macOS arm64" },
   "linux-x64": { os: "linux", cpu: "x64", libc: "glibc", label: "Linux x86-64 (glibc 2.28 or later)" },
+  "linux-arm64": { os: "linux", cpu: "arm64", libc: "glibc", label: "Linux arm64 (glibc 2.28 or later)" },
   "win32-x64": { os: "win32", cpu: "x64", label: "Windows x86-64" },
 };
 

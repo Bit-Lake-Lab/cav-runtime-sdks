@@ -20,6 +20,7 @@ ROOT = HERE.parent
 TAGS = {
     "darwin-arm64": "macosx_13_0_arm64",
     "linux-x64": "manylinux_2_28_x86_64",
+    "linux-arm64": "manylinux_2_28_aarch64",
     "win32-x64": "win_amd64",
 }
 

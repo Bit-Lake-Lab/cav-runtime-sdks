@@ -30,3 +30,16 @@ python/LICENSE-BINARIES.md
 node/LICENSE
 node/NOTICE
 node/LICENSE-BINARIES.md
+
+# Swift
+.build/
+.swiftpm/
+swift/CavRuntimeFFI.xcframework/
+Package.resolved
+
+# .NET
+bin/
+obj/
+TestResults/
+dotnet/smoke/nuget.config
+*.nupkg

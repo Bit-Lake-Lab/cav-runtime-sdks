@@ -1,7 +1,37 @@
 # Changelog
 
-Every package in this repository (`cav-runtime` on PyPI, `@bitlakelab/cav-runtime` on npm,
-the C/C++ archives) shares one version.
+Every package in this repository shares one version: `cav-runtime` on PyPI,
+`@bitlakelab/cav-runtime` on npm, `BitLakeLab.Cav.Runtime` on NuGet, the Swift package, the Go
+module (`go/v<version>`) and the C/C++ archives.
+
+## [0.3.0] - 2026-12-27
+
+Swift, Go and .NET SDKs, and Linux arm64 for every language. The runtime is the same: 0.9.21
+(`9db8843`).
+
+### Added
+
+- Swift: a Swift package (`CavRuntime`) for macOS 13+ and iOS 15+ (device and simulator).
+  - Async/await throughout. `chatStream` is an `AsyncThrowingStream`, and cancelling the task
+    stops the model.
+  - The runtime comes as an XCFramework of static libraries, downloaded by SwiftPM and checked
+    against its checksum.
+- Go: `github.com/Bit-Lake-Lab/cav-runtime-sdks/go`, with no cgo.
+  - The first run downloads the library for the platform (macOS arm64, Linux x86-64 and arm64,
+    Windows x86-64), checks its SHA-256 and caches it.
+  - `context.Context` stops a call. `CAV_RUNTIME_LIBRARY` points at a library of your own.
+- .NET: `BitLakeLab.Cav.Runtime` for .NET 8 and later.
+  - Tasks and `IAsyncEnumerable` streaming; a `CancellationToken` stops the model.
+  - The package carries the library of each platform under `runtimes/<rid>/native`, so the
+    .NET host finds it with no setup.
+- Linux arm64 (glibc 2.28+, such as Raspberry Pi 5, Graviton or Ampere) for every language:
+  - a `manylinux_2_28_aarch64` wheel;
+  - `@bitlakelab/cav-runtime-linux-arm64`;
+  - a C/C++ archive;
+  - in the Go module and the NuGet package.
+- `runtime-<version>` releases hold the runtime library of each platform, with its header and
+  licence. The Go module and the Swift package download from them, and the other packages are
+  built from them; `natives.json` pins every file by SHA-256.
 
 ## [0.2.0] - 2026-12-27
 
