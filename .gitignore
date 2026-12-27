@@ -1,0 +1,27 @@
+/natives/
+/dist/
+.claude/
+.DS_Store
+
+# Python
+__pycache__/
+*.egg-info/
+python/build/
+python/dist/
+python/src/cav_runtime/_lib/
+.pytest_cache/
+.venv/
+
+# Node
+node_modules/
+node/dist/
+node/npm/
+node/native/
+
+# C
+c/build/
+
+# Copied in by python/scripts/build_wheels.py
+python/LICENSE
+python/NOTICE
+python/LICENSE-BINARIES.md
