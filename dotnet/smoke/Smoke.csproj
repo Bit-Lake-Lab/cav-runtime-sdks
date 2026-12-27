@@ -1,0 +1,17 @@
+<!-- Uses BitLakeLab.Cav.Runtime as an app would: from a package, with nothing else set up.
+     CI runs it on every platform against the package it built:
+     dotnet run -p:CavVersion=<version> - -source <folder with the .nupkg> - <data dir> <model> -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The oldest .NET the package supports. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <CavVersion Condition="'$(CavVersion)' == ''">0.3.0</CavVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BitLakeLab.Cav.Runtime" Version="$(CavVersion)" />
+  </ItemGroup>
+</Project>
