@@ -1,0 +1,11 @@
+{
+  "runtime": "0.9.21",
+  "built_from": "9db88434b7a5a1ff89a3a4b0b89ffacd513a362f",
+  "url": "https://github.com/Bit-Lake-Lab/cavs-kmp/releases/download/v0.1.30/cavs-kmp-natives-0.1.30-jvm.tar.gz",
+  "sha256": "0fec1c2a9303f8da459ebd3de5a80ebbd0a7071647d8c613f1618712940314ce",
+  "platforms": {
+    "darwin-arm64": { "dir": "darwin-aarch64", "lib": "libmesh_ffi.dylib" },
+    "linux-x64": { "dir": "linux-x86_64", "lib": "libmesh_ffi.so" },
+    "win32-x64": { "dir": "windows-x86_64", "lib": "mesh_ffi.dll" }
+  }
+}

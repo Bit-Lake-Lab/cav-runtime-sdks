@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cav-runtime"
+version = "0.2.0"
+description = "CAV Runtime for Python: AI models downloaded, checked and run on your own machine, on its CPU or GPU."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0 AND LicenseRef-CAV-Runtime-Binaries"
+license-files = ["LICENSE", "NOTICE", "LICENSE-BINARIES.md"]
+authors = [{ name = "Bit Lake Lab", email = "admin@bitlakelab.com" }]
+keywords = ["llm", "on-device", "inference", "local-ai", "embeddings", "speech", "cav"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/Bit-Lake-Lab/cav-runtime-sdks"
+Source = "https://github.com/Bit-Lake-Lab/cav-runtime-sdks/tree/main/python"
+Issues = "https://github.com/Bit-Lake-Lab/cav-runtime-sdks/issues"
+Changelog = "https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cav_runtime"]
+artifacts = ["src/cav_runtime/_lib/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

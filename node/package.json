@@ -1,0 +1,47 @@
+{
+  "name": "@bitlakelab/cav-runtime",
+  "version": "0.2.0",
+  "description": "CAV Runtime for Node.js: AI models downloaded, checked and run on your own machine, on its CPU or GPU.",
+  "license": "Apache-2.0 AND LicenseRef-CAV-Runtime-Binaries",
+  "author": "Bit Lake Lab <admin@bitlakelab.com>",
+  "homepage": "https://github.com/Bit-Lake-Lab/cav-runtime-sdks/tree/main/node#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bit-Lake-Lab/cav-runtime-sdks.git",
+    "directory": "node"
+  },
+  "bugs": "https://github.com/Bit-Lake-Lab/cav-runtime-sdks/issues",
+  "keywords": [
+    "llm",
+    "on-device",
+    "local-ai",
+    "inference",
+    "embeddings",
+    "speech",
+    "cav"
+  ],
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist/src",
+    "LICENSE",
+    "NOTICE",
+    "LICENSE-BINARIES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run build",
+    "test": "node --test dist/test/runtime.test.js"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
