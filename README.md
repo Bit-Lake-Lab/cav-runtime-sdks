@@ -47,6 +47,9 @@ for await (const piece of rt.chatStream("smollm-135m", [{ role: "user", content:
 await rt.close();
 ```
 
+Save the Node.js examples as `.mjs` (an ES module, so top-level `await` works) or set
+`"type": "module"` in package.json; `require("@bitlakelab/cav-runtime")` also works from CommonJS.
+
 Swift:
 
 ```swift
@@ -62,6 +65,7 @@ for try await piece in rt.chatStream("smollm-135m", messages: [["role": "user", 
 Go:
 
 ```go
+ctx := context.Background() // imports and the full program: go/README.md
 rt, err := cavruntime.Open(cavruntime.Options{})
 if err != nil { log.Fatal(err) }
 defer rt.Close()
@@ -73,6 +77,8 @@ _, err = rt.ChatStream(ctx, "smollm-135m", req, func(piece string) bool { fmt.Pr
 C#:
 
 ```csharp
+using BitLakeLab.Cav.Runtime;
+
 using var rt = new CavRuntime();
 await rt.EnsureAsync("smollm-135m");
 await foreach (var piece in rt.ChatStreamAsync("smollm-135m",
@@ -84,6 +90,7 @@ C++:
 
 ```cpp
 #include "cav_runtime.hpp"
+#include <iostream>
 
 cav::Runtime rt(R"({"data_dir": "/tmp/cav", "source": "/tmp/cav/source",
                     "catalog": "https://cavchat-api.bitlakelab.com/v1/models/catalog"})");
@@ -99,7 +106,9 @@ By default the SDKs use the **catalog** of Bit Lake Lab's apps
 by id (`smollm-135m`, `gemma-3-1b-it`, `qwen3-4b`...). For each one, the runtime downloads the
 weights from their publisher (Ollama or Hugging Face), checks them against the catalog, converts
 them on the device and keeps them in a local cache. `sources_catalog()` / `sourcesCatalog()`
-lists them, with what each one can do, its size and its licence.
+lists them, with what each one can do, its size and its licence. The catalog holds chat, vision,
+speech-to-text and text-to-speech models; for embeddings and image segmentation, use models from
+your own `source`.
 
 A model's licence is its publisher's: read it (`license_text` / `licenseText`) before you
 ship an app that uses it.
@@ -134,8 +143,8 @@ form only: see [LICENSE-BINARIES.md](LICENSE-BINARIES.md).
 
 ```sh
 python3 scripts/fetch-natives.py            # the runtime libraries, checked against natives.json
-cd python && python scripts/build_wheels.py # wheels in python/dist
-cd node && npm ci && npm run build && node scripts/prepare-npm.mjs
+(cd python && python scripts/build_wheels.py)              # wheels in python/dist
+(cd node && npm ci && npm run build && node scripts/prepare-npm.mjs)
 python3 scripts/package-c.py                # C/C++ archives in dist/ (Windows needs llvm-dlltool)
 dotnet pack dotnet/src/BitLakeLab.Cav.Runtime -c Release -o dist/nuget
 ```
@@ -166,5 +175,7 @@ to a new runtime version:
    - `runtimeVersion` and `ffiChecksum` in `Package.swift`.
 
    `scripts/check-versions.py` fails while any pin disagrees.
+
+Changes: [CHANGELOG.md](CHANGELOG.md).
 
 Security reports: see [SECURITY.md](SECURITY.md).

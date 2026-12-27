@@ -26,6 +26,7 @@ Linux: in a folder your program's rpath names).
 ## C
 
 ```c
+#include <stdio.h>
 #include "cavs_mesh.h"
 
 char *err = NULL;
@@ -53,6 +54,7 @@ models then come from the catalog. The header documents every function.
 
 ```cpp
 #include "cav_runtime.hpp"
+#include <iostream>
 
 cav::Runtime rt(R"({"data_dir": "/tmp/cav", "source": "/tmp/cav/source",
                     "catalog": "https://cavchat-api.bitlakelab.com/v1/models/catalog"})");
@@ -68,5 +70,5 @@ strings: use the JSON library you already have.
 ## Licence
 
 The headers' wrapper, the CMake files and the examples are Apache-2.0. The runtime library is
-proprietary software of Bit Lake Lab, distributed in binary form only (LICENSE-BINARIES.md).
+proprietary software of Bit Lake Lab, distributed in binary form only ([LICENSE-BINARIES.md](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/LICENSE-BINARIES.md)).
 Each model has its publisher's licence.

@@ -67,6 +67,9 @@ func main() {
 		fmt.Print(piece)
 		return true // false stops the model
 	})
+	if err != nil {
+		log.Fatal(err)
+	}
 }
 ```
 
@@ -108,5 +111,5 @@ data folder (the runtime locks it). `Close` waits for the calls in flight.
 ## Licence
 
 The Go code is Apache-2.0. The runtime library it downloads is proprietary software of Bit
-Lake Lab, distributed in binary form only (LICENSE-BINARIES.md). Each model has its
+Lake Lab, distributed in binary form only ([LICENSE-BINARIES.md](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/LICENSE-BINARIES.md)). Each model has its
 publisher's licence.

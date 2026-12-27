@@ -17,6 +17,7 @@ dotnet add package BitLakeLab.Cav.Runtime
 
 ```csharp
 using BitLakeLab.Cav.Runtime;
+using System.Text.Json.Nodes; // JsonObject, used in "More" below
 
 using var rt = new CavRuntime();
 await rt.EnsureAsync("smollm-135m", new EnsureOptions
@@ -77,7 +78,7 @@ Set `CAV_RUNTIME_LIBRARY` to load the runtime library from another path.
 ## Licence
 
 The C# code is Apache-2.0. The runtime library in `runtimes/` is proprietary software of Bit
-Lake Lab, distributed in binary form only (LICENSE-BINARIES.md). Each model has its
+Lake Lab, distributed in binary form only ([LICENSE-BINARIES.md](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/LICENSE-BINARIES.md)). Each model has its
 publisher's licence.
 
 Source, issues and the SDKs for other languages: https://github.com/Bit-Lake-Lab/cav-runtime-sdks
