@@ -1,8 +1,8 @@
 name: nuget
 
-# Pushes the NuGet package of a release that is already out: for a release published before
-# the NUGET_API_KEY secret existed. The package is the very one the release workflow built
-# and tested (its .nupkg is a release asset).
+# Pushes the NuGet package of a release that is already out, such as one published before
+# trusted publishing was set up on nuget.org. The package is the very one the release workflow
+# built and tested: its .nupkg is a release asset.
 on:
   workflow_dispatch:
     inputs:
@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   push:
@@ -25,7 +26,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.nupkg' --dir nupkg
+      # Trusted publishing: nuget.org trades this workflow's OIDC token for a key that lasts an
+      # hour (policy "cav-runtime-sdks nuget manual", owner BitLakeLab, packages BitLakeLab.*).
+      - name: NuGet login
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: BitLakeLab
       - name: Push it
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: dotnet nuget push nupkg/*.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate

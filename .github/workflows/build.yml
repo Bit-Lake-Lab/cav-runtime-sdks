@@ -237,15 +237,17 @@ jobs:
             npm publish "$pkg" --access public --provenance
           done
           npm publish packages/dist/npm/bitlakelab-cav-runtime-[0-9]*.tgz --access public --provenance
+      # Trusted publishing: nuget.org trades this workflow's OIDC token for a key that lasts an
+      # hour (policy "cav-runtime-sdks release", owner BitLakeLab, packages BitLakeLab.*).
+      - name: NuGet login
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: BitLakeLab
       - name: NuGet
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        run: |
-          if [ -z "$NUGET_API_KEY" ]; then
-            echo "::warning::NUGET_API_KEY is not set, so the package is not on NuGet: the .nupkg is in the GitHub release, and the nuget workflow pushes it once the key is set"
-            exit 0
-          fi
-          dotnet nuget push packages/dist/nuget/*.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+          NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push packages/dist/nuget/*.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
       - name: Go module (tag go/v<version>, then the Go proxy fetches it)
         run: |
           git tag "go/$GITHUB_REF_NAME" "$GITHUB_SHA"
