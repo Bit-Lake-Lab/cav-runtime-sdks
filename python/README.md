@@ -33,8 +33,9 @@ Requests and responses follow OpenAI's chat format: `messages`, `max_tokens`, `t
 conversation's context so the next turn computes only what is new) and `reasoning`. Keyword
 arguments of `chat` go into the request.
 
-Leaving a `chat_stream` loop early stops the model; so does returning `False` from `on_text`
-in `chat(..., on_text=...)` or from `on_progress` in `ensure`.
+Leaving a `with rt.chat_stream(...) as stream:` block early, or calling `stream.close()`, stops
+the model (a bare `break` out of the loop does not); so does returning `False` from `on_text` in
+`chat(..., on_text=...)` or from `on_progress` in `ensure`.
 
 ## Models
 
@@ -71,7 +72,7 @@ call it through `asyncio.to_thread`.
 ## Licence
 
 The Python code is Apache-2.0. The runtime library inside the wheel is proprietary software of
-Bit Lake Lab, distributed in binary form only (LICENSE-BINARIES.md). Each model has its
+Bit Lake Lab, distributed in binary form only ([LICENSE-BINARIES.md](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/LICENSE-BINARIES.md)). Each model has its
 publisher's licence.
 
 Source, issues and the SDKs for other languages: https://github.com/Bit-Lake-Lab/cav-runtime-sdks

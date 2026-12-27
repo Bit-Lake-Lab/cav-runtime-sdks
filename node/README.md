@@ -30,6 +30,9 @@ console.log((await stream.response).usage);
 await rt.close();
 ```
 
+Save the Node.js examples as `.mjs` (an ES module, so top-level `await` works) or set
+`"type": "module"` in package.json; `require("@bitlakelab/cav-runtime")` also works from CommonJS.
+
 Every call runs on a worker thread and returns a Promise, so the event loop keeps running;
 several calls may run at once. Requests and responses follow OpenAI's chat format
 (`messages`, `max_tokens`, `temperature`, `tools`...), plus the runtime's `session` and
@@ -72,7 +75,7 @@ Set `CAV_RUNTIME_LIBRARY` to load the runtime library from another path.
 ## Licence
 
 The TypeScript code is Apache-2.0. The runtime library in the platform packages is
-proprietary software of Bit Lake Lab, distributed in binary form only (LICENSE-BINARIES.md).
+proprietary software of Bit Lake Lab, distributed in binary form only ([LICENSE-BINARIES.md](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/LICENSE-BINARIES.md)).
 Each model has its publisher's licence.
 
 Source, issues and the SDKs for other languages: https://github.com/Bit-Lake-Lab/cav-runtime-sdks
