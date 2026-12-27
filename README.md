@@ -138,6 +138,7 @@ The SDKs' code (Python, TypeScript, Swift, Go, C#, C and C++) is under the
 [Apache License 2.0](LICENSE).
 The runtime library they ship is proprietary software of Bit Lake Lab, distributed in binary
 form only: see [LICENSE-BINARIES.md](LICENSE-BINARIES.md).
+Those terms are still a draft under legal review: until they are final, ask Bit Lake Lab before you redistribute the binaries other than inside these packages.
 
 ## Building from this repository
 
