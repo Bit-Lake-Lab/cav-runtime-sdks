@@ -128,7 +128,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/c" && cd "$RUNNER_TEMP/c"
           archive=$(ls "$GITHUB_WORKSPACE"/packages/dist/c/cav-runtime-c-*-${{ matrix.platform }}.*)
-          case "$archive" in *.zip) unzip -q "$archive" ;; *) tar -xzf "$archive" ;; esac
+          case "$archive" in *.zip) python -m zipfile -e "$archive" . ;; *) tar -xzf "$archive" ;; esac
           prefix=$(ls -d "$PWD"/cav-runtime-c-*-${{ matrix.platform }})
           cmake -S "$prefix/examples" -B build -DCMAKE_PREFIX_PATH="$prefix" -DCMAKE_BUILD_TYPE=Release
           cmake --build build --config Release
