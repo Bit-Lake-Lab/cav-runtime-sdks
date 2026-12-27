@@ -1,0 +1,3 @@
+# Go compares go.mod and go.sum byte for byte (go mod tidy -diff): keep them LF on Windows too.
+go/go.mod text eol=lf
+go/go.sum text eol=lf
