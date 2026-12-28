@@ -25,11 +25,13 @@ c/build/
 python/LICENSE
 python/NOTICE
 python/LICENSE-BINARIES.md
+python/THIRD-PARTY-NOTICES.txt
 
 # Copied in by node/scripts/prepare-npm.mjs
 node/LICENSE
 node/NOTICE
 node/LICENSE-BINARIES.md
+node/THIRD-PARTY-NOTICES.txt
 
 # Swift
 .build/

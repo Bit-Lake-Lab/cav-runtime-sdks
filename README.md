@@ -9,7 +9,7 @@ segmentation. Nothing is sent to a server to compute an answer.
 |---|---|---|
 | Python 3.9+ | [`cav-runtime`](python/) on PyPI | `pip install cav-runtime` |
 | Node.js 20+ | [`@bitlakelab/cav-runtime`](node/) on npm | `npm install @bitlakelab/cav-runtime` |
-| Swift 5.9+ (macOS 13+, iOS 15+) | [`CavRuntime`](swift/), a Swift package | `.package(url: "https://github.com/Bit-Lake-Lab/cav-runtime-sdks", from: "0.3.1")` |
+| Swift 5.9+ (macOS 13+, iOS 15+) | [`CavRuntime`](swift/), a Swift package | `.package(url: "https://github.com/Bit-Lake-Lab/cav-runtime-sdks", from: "0.3.2")` |
 | Go 1.25+ | [`github.com/Bit-Lake-Lab/cav-runtime-sdks/go`](go/) | `go get github.com/Bit-Lake-Lab/cav-runtime-sdks/go` |
 | .NET 8+ | [`BitLakeLab.Cav.Runtime`](dotnet/) on NuGet | `dotnet add package BitLakeLab.Cav.Runtime` |
 | C, C++17 | [`cav-runtime-c-<version>-<platform>`](c/) archives on the [releases](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/releases) | download, then `find_package(cav-runtime)` |
@@ -138,7 +138,7 @@ The SDKs' code (Python, TypeScript, Swift, Go, C#, C and C++) is under the
 [Apache License 2.0](LICENSE).
 The runtime library they ship is proprietary software of Bit Lake Lab, distributed in binary
 form only: see [LICENSE-BINARIES.md](LICENSE-BINARIES.md).
-Those terms are still a draft under legal review: until they are final, ask Bit Lake Lab before you redistribute the binaries other than inside these packages.
+You may use them free of charge, commercially too, and ship them unmodified inside your applications, with the [third-party notices](THIRD-PARTY-NOTICES.txt).
 
 ## Building from this repository
 

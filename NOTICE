@@ -9,4 +9,5 @@ under the Apache License, Version 2.0 (see LICENSE).
 The CAV Runtime binaries (libmesh_ffi.dylib, libmesh_ffi.so, mesh_ffi.dll,
 mesh_ffi.lib) that the published packages carry, and the archives attached to
 this repository's releases, are not covered by the Apache License. Their terms
-are in LICENSE-BINARIES.md.
+are in LICENSE-BINARIES.md, and the third-party software inside them is listed in
+THIRD-PARTY-NOTICES.txt.

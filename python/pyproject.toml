@@ -4,12 +4,12 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cav-runtime"
-version = "0.3.1"
+version = "0.3.2"
 description = "CAV Runtime for Python: AI models downloaded, checked and run on your own machine, on its CPU or GPU."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0 AND LicenseRef-CAV-Runtime-Binaries"
-license-files = ["LICENSE", "NOTICE", "LICENSE-BINARIES.md"]
+license-files = ["LICENSE", "NOTICE", "LICENSE-BINARIES.md", "THIRD-PARTY-NOTICES.txt"]
 authors = [{ name = "Bit Lake Lab", email = "admin@bitlakelab.com" }]
 keywords = ["llm", "on-device", "inference", "local-ai", "embeddings", "speech", "cav"]
 classifiers = [

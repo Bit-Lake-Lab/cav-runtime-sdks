@@ -11,7 +11,7 @@
     <RootNamespace>BitLakeLab.Cav.Runtime</RootNamespace>
 
     <PackageId>BitLakeLab.Cav.Runtime</PackageId>
-    <Version>0.3.1</Version>
+    <Version>0.3.2</Version>
     <Authors>Bit Lake Lab</Authors>
     <Company>Bit Lake Lab LLC</Company>
     <Copyright>Copyright 2026 Bit Lake Lab LLC</Copyright>
@@ -35,6 +35,7 @@
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="/" />
     <None Include="$(RepoRoot)LICENSE-BINARIES.md" Pack="true" PackagePath="/" />
+    <None Include="$(RepoRoot)THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="/" />
     <!-- scripts/write-dotnet-license.py writes it; check-versions.py checks it is current. -->
     <None Include="../../LICENSE.md" Pack="true" PackagePath="/" />
     <!-- The runtime library of each platform, where NuGet and the .NET host look for it. -->

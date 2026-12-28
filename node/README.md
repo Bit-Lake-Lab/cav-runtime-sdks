@@ -75,7 +75,7 @@ Set `CAV_RUNTIME_LIBRARY` to load the runtime library from another path.
 ## Licence
 
 The TypeScript code is Apache-2.0. The runtime library in the platform packages is
-proprietary software of Bit Lake Lab, distributed in binary form only ([LICENSE-BINARIES.md](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/LICENSE-BINARIES.md)). Those terms are still a draft under legal review: until they are final, ask Bit Lake Lab before you redistribute the binaries other than inside these packages.
+proprietary software of Bit Lake Lab, distributed in binary form only ([LICENSE-BINARIES.md](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/LICENSE-BINARIES.md)). You may use them free of charge, commercially too, and ship them unmodified inside your applications, with the [third-party notices](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/THIRD-PARTY-NOTICES.txt).
 Each model has its publisher's licence.
 
 Source, issues and the SDKs for other languages: https://github.com/Bit-Lake-Lab/cav-runtime-sdks

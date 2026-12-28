@@ -70,7 +70,7 @@ public sealed class CavRuntime : IDisposable
     public const string DefaultCatalog = "https://cavchat-api.bitlakelab.com/v1/models/catalog";
 
     /// <summary>This SDK's version.</summary>
-    public const string Version = "0.3.1";
+    public const string Version = "0.3.2";
 
     /// <summary>The version of the runtime library this package loads (for instance 0.9.22).</summary>
     public static string RuntimeVersion

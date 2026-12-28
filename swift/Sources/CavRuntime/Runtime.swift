@@ -2,7 +2,7 @@ import CavRuntimeFFI
 import Foundation
 
 /// The SDK's version.
-public let cavRuntimeSDKVersion = "0.3.1"
+public let cavRuntimeSDKVersion = "0.3.2"
 
 /// The version of the runtime library inside the package (for instance `0.9.22`).
 public var cavRuntimeLibraryVersion: String { String(cString: cavs_mesh_version()) }

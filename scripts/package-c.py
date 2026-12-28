@@ -5,7 +5,7 @@
       include/cavs_mesh.h, include/cav_runtime.hpp
       lib/libmesh_ffi.dylib | lib/libmesh_ffi.so | bin/mesh_ffi.dll + lib/mesh_ffi.lib
       lib/cmake/cav-runtime/   (find_package(cav-runtime) -> cav::runtime)
-      examples/  LICENSE  NOTICE  LICENSE-BINARIES.md  README.md
+      examples/  LICENSE  NOTICE  LICENSE-BINARIES.md  THIRD-PARTY-NOTICES.txt  README.md
 
 Usage: python3 scripts/package-c.py [--platform win32-x64 ...] [--out dist]
 
@@ -105,7 +105,7 @@ def main() -> int:
             else:
                 shutil.copy2(src, top / "lib" / lib)
             shutil.copytree(ROOT / "c" / "examples", top / "examples")
-            for f in ("LICENSE", "NOTICE", "LICENSE-BINARIES.md"):
+            for f in ("LICENSE", "NOTICE", "LICENSE-BINARIES.md", "THIRD-PARTY-NOTICES.txt"):
                 shutil.copy2(ROOT / f, top / f)
             shutil.copy2(ROOT / "c" / "README.md", top / "README.md")
             (top / "BUILT_FROM").write_text(f"runtime {spec['runtime']} ({spec['built_from']})\n")

@@ -13,7 +13,7 @@ final class CavRuntimeTests: XCTestCase {
     }()
 
     func testVersions() {
-        XCTAssertEqual(cavRuntimeSDKVersion, "0.3.1")
+        XCTAssertEqual(cavRuntimeSDKVersion, "0.3.2")
         XCTAssertTrue(cavRuntimeLibraryVersion.hasPrefix("0.9."), cavRuntimeLibraryVersion)
     }
 

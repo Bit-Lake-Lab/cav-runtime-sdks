@@ -23,7 +23,9 @@ const PLATFORMS = {
   "win32-x64": { os: "win32", cpu: "x64", label: "Windows x86-64" },
 };
 
-const licences = ["LICENSE", "NOTICE", "LICENSE-BINARIES.md"];
+const licences = ["LICENSE", "NOTICE", "LICENSE-BINARIES.md", "THIRD-PARTY-NOTICES.txt"];
+// What goes with the library itself.
+const binaryLicences = ["LICENSE-BINARIES.md", "THIRD-PARTY-NOTICES.txt"];
 for (const file of licences) copyFileSync(join(root, file), join(here, file));
 
 const out = join(here, "npm");
@@ -39,7 +41,7 @@ for (const [platform, info] of Object.entries(PLATFORMS)) {
   const dir = join(out, platform);
   mkdirSync(dir, { recursive: true });
   copyFileSync(src, join(dir, lib));
-  copyFileSync(join(root, "LICENSE-BINARIES.md"), join(dir, "LICENSE-BINARIES.md"));
+  for (const file of binaryLicences) copyFileSync(join(root, file), join(dir, file));
   const name = `@bitlakelab/cav-runtime-${platform}`;
   const pkg = {
     name,
@@ -52,7 +54,7 @@ for (const [platform, info] of Object.entries(PLATFORMS)) {
     os: [info.os],
     cpu: [info.cpu],
     ...(info.libc ? { libc: [info.libc] } : {}),
-    files: [lib, "LICENSE-BINARIES.md"],
+    files: [lib, ...binaryLicences],
   };
   writeFileSync(join(dir, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
   writeFileSync(
