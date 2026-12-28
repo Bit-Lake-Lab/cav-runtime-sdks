@@ -13,7 +13,7 @@ import type { ChatMessage, ChatRequest, ChatResponse, EnsureResult, Json, Progre
  */
 export const DEFAULT_CATALOG = "https://cavchat-api.bitlakelab.com/v1/models/catalog";
 
-/** The version of the runtime library this package loads (for instance `0.9.21`). */
+/** The version of the runtime library this package loads (for instance `0.9.22`). */
 export function runtimeVersion(): string {
   return fns().version() as string;
 }

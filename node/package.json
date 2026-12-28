@@ -1,6 +1,6 @@
 {
   "name": "@bitlakelab/cav-runtime",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "CAV Runtime for Node.js: AI models downloaded, checked and run on your own machine, on its CPU or GPU.",
   "license": "Apache-2.0 AND LicenseRef-CAV-Runtime-Binaries",
   "author": "Bit Lake Lab <admin@bitlakelab.com>",
