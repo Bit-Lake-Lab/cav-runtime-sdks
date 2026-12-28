@@ -110,7 +110,7 @@ def main() -> int:
             header = ios / "include" / "cavs_mesh.h"
         built_from = tmp / "BUILT_FROM"
         built_from.write_text(f"{commit}\n")
-        common = {"cavs_mesh.h": header, "LICENSE-BINARIES.md": ROOT / "LICENSE-BINARIES.md", "BUILT_FROM": built_from}
+        common = {"cavs_mesh.h": header, "LICENSE-BINARIES.md": ROOT / "LICENSE-BINARIES.md", "THIRD-PARTY-NOTICES.txt": ROOT / "THIRD-PARTY-NOTICES.txt", "BUILT_FROM": built_from}
 
         libs = {
             "darwin-arm64": (jvm / "darwin-aarch64" / "libmesh_ffi.dylib", "tar.gz"),
@@ -142,7 +142,8 @@ def main() -> int:
         for p in sorted(xcf.rglob("*")):
             if p.is_file():
                 files[str(Path(xcf.name) / p.relative_to(xcf))] = p
-        files["CavRuntimeFFI.xcframework/LICENSE-BINARIES.md"] = ROOT / "LICENSE-BINARIES.md"
+        for terms in ("LICENSE-BINARIES.md", "THIRD-PARTY-NOTICES.txt"):
+            files[f"CavRuntimeFFI.xcframework/{terms}"] = ROOT / terms
         files["CavRuntimeFFI.xcframework/BUILT_FROM"] = built_from
         zip_files(out / name, files)
         assets["apple"] = {"archive": name, "sha256": sha256(out / name), "lib": "CavRuntimeFFI.xcframework"}

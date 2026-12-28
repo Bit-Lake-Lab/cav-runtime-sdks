@@ -36,7 +36,7 @@ def main() -> int:
     spec = json.loads((ROOT / "natives.json").read_text())
     platforms = args.platform or list(spec["platforms"])
 
-    for name in ("LICENSE", "NOTICE", "LICENSE-BINARIES.md"):
+    for name in ("LICENSE", "NOTICE", "LICENSE-BINARIES.md", "THIRD-PARTY-NOTICES.txt"):
         shutil.copy2(ROOT / name, HERE / name)
     lib_dir = HERE / "src" / "cav_runtime" / "_lib"
     dist = HERE / "dist"

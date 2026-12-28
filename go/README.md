@@ -111,5 +111,5 @@ data folder (the runtime locks it). `Close` waits for the calls in flight.
 ## Licence
 
 The Go code is Apache-2.0. The runtime library it downloads is proprietary software of Bit
-Lake Lab, distributed in binary form only ([LICENSE-BINARIES.md](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/LICENSE-BINARIES.md)). Those terms are still a draft under legal review: until they are final, ask Bit Lake Lab before you redistribute the binaries other than inside these packages. Each model has its
+Lake Lab, distributed in binary form only ([LICENSE-BINARIES.md](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/LICENSE-BINARIES.md)). You may use them free of charge, commercially too, and ship them unmodified inside your applications, with the [third-party notices](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/blob/main/THIRD-PARTY-NOTICES.txt). Each model has its
 publisher's licence.

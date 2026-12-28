@@ -1,7 +1,7 @@
 package cavruntime
 
 // Version is this SDK's version.
-const Version = "0.3.1"
+const Version = "0.3.2"
 
 // RuntimeVersion is the version of the runtime library the SDK downloads when
 // CAV_RUNTIME_LIBRARY does not name one.

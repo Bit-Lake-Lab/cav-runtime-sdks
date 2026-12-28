@@ -4,6 +4,23 @@ Every package in this repository shares one version: `cav-runtime` on PyPI,
 `@bitlakelab/cav-runtime` on npm, `BitLakeLab.Cav.Runtime` on NuGet, the Swift package, the Go
 module (`go/v<version>`) and the C/C++ archives.
 
+## [0.3.2] - 2026-12-28
+
+The terms of the runtime binaries are final. No code change: the runtime is still 0.9.22.
+
+### Changed
+
+- [LICENSE-BINARIES.md](LICENSE-BINARIES.md) is no longer a draft. You may use the binaries free of
+  charge, commercially too, and ship them unmodified inside your applications.
+- The terms also apply to the earlier versions that carry the draft, and to the `runtime-0.9.22`
+  archives that the Go module and the Swift package download.
+
+### Added
+
+- `THIRD-PARTY-NOTICES.txt`: the third-party software inside the binaries and its licences. The
+  wheels, the npm packages, the NuGet package and the C/C++ archives carry it. Include it, or its
+  text, with your application.
+
 ## [0.3.1] - 2026-12-28
 
 The runtime is 0.9.22 (`9af52bf`). No API change in any language.
