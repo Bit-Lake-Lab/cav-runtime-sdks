@@ -4,6 +4,15 @@ Every package in this repository shares one version: `cav-runtime` on PyPI,
 `@bitlakelab/cav-runtime` on npm, `BitLakeLab.Cav.Runtime` on NuGet, the Swift package, the Go
 module (`go/v<version>`) and the C/C++ archives.
 
+## [0.3.1] - 2026-12-28
+
+The runtime is 0.9.22 (`9af52bf`). No API change in any language.
+
+### Changed
+
+- The runtime's model store (CAVS DB) goes from 0.18 to 0.22, and with it the CAVS crates to
+  2.3.0. Models already in a data folder are read as they are.
+
 ## [0.3.0] - 2026-12-27
 
 Swift, Go and .NET SDKs, and Linux arm64 for every language. The runtime is the same: 0.9.21

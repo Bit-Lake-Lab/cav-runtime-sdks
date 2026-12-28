@@ -7,7 +7,7 @@ sent to a server.
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/Bit-Lake-Lab/cav-runtime-sdks", from: "0.3.0"),
+.package(url: "https://github.com/Bit-Lake-Lab/cav-runtime-sdks", from: "0.3.1"),
 // and in your target:
 .product(name: "CavRuntime", package: "cav-runtime-sdks"),
 ```
