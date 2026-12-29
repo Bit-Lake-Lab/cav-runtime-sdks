@@ -22,8 +22,8 @@ public class CavRuntimeTests
     [Fact]
     public void Versions()
     {
-        Assert.Equal("0.4.0", CavRuntime.Version);
-        Assert.StartsWith("0.11.", CavRuntime.RuntimeVersion);
+        Assert.Equal("0.5.0", CavRuntime.Version);
+        Assert.StartsWith("0.12.", CavRuntime.RuntimeVersion);
     }
 
     [Fact]

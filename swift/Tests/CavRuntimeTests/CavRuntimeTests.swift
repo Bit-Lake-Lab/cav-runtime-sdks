@@ -13,8 +13,8 @@ final class CavRuntimeTests: XCTestCase {
     }()
 
     func testVersions() {
-        XCTAssertEqual(cavRuntimeSDKVersion, "0.4.0")
-        XCTAssertTrue(cavRuntimeLibraryVersion.hasPrefix("0.11."), cavRuntimeLibraryVersion)
+        XCTAssertEqual(cavRuntimeSDKVersion, "0.5.0")
+        XCTAssertTrue(cavRuntimeLibraryVersion.hasPrefix("0.12."), cavRuntimeLibraryVersion)
     }
 
     func testJSONRoundTrip() throws {

@@ -4,6 +4,24 @@ Every package in this repository shares one version: `cav-runtime` on PyPI,
 `@bitlakelab/cav-runtime` on npm, `BitLakeLab.Cav.Runtime` on NuGet, the Swift package, the Go
 module (`go/v<version>`) and the C/C++ archives.
 
+## [0.5.0] - 2026-12-29
+
+The runtime is 0.12.0 (`2490647`), from 0.11.0. No API change.
+
+### Changed
+
+- Calls to one model from several threads are answered at the same time: their next words are
+  computed together, for up to eight calls. Before, the second waited for the first to end.
+  Together they usually finish sooner (little or not at all on a small GPU); each one is slower than
+  alone, and each keeps its own conversation in memory. Some models (such as Qwen 3.5, LFM2 and
+  Gemma 3n) take turns word by word instead: they start sooner and finish in the same time.
+- A long prompt no longer stops the answers already under way: it is read between them.
+
+### Fixed
+
+- `ensure` called again right after a failed download starts over. It could return the earlier
+  error.
+
 ## [0.4.0] - 2026-12-28
 
 The runtime is 0.11.0 (`c316309`), from 0.9.22.

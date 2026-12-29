@@ -1,32 +1,32 @@
 {
-  "runtime": "0.11.0",
-  "built_from": "c3163098f5bd6d863d151eceb6cc2a00ed09e144",
-  "release": "https://github.com/Bit-Lake-Lab/cav-runtime-sdks/releases/download/runtime-0.11.0/",
+  "runtime": "0.12.0",
+  "built_from": "2490647ee93558685604c11d50a8ab6dada91975",
+  "release": "https://github.com/Bit-Lake-Lab/cav-runtime-sdks/releases/download/runtime-0.12.0/",
   "platforms": {
     "darwin-arm64": {
-      "archive": "cav-runtime-natives-0.11.0-darwin-arm64.tar.gz",
-      "sha256": "7e3544a507b51ebecb9de8eadb7601b21ca4e890b3a14f3c881e25f7126da5cf",
+      "archive": "cav-runtime-natives-0.12.0-darwin-arm64.tar.gz",
+      "sha256": "1b23e49c032b7a183cd88d7514b94838cd2ea5d90f7eb5a6c6519116e329279e",
       "lib": "libmesh_ffi.dylib"
     },
     "linux-x64": {
-      "archive": "cav-runtime-natives-0.11.0-linux-x64.tar.gz",
-      "sha256": "7af1468e3fc6abd883bba10b139a4646de8c89cdc7323e4f650d0154ce98a544",
+      "archive": "cav-runtime-natives-0.12.0-linux-x64.tar.gz",
+      "sha256": "19c5c79829d0be48866790b76e590898f0e78237c14e4c9a04ab47555e108248",
       "lib": "libmesh_ffi.so"
     },
     "linux-arm64": {
-      "archive": "cav-runtime-natives-0.11.0-linux-arm64.tar.gz",
-      "sha256": "f079005005774dcc9dbc20aad1ebbfecea447497da7390c450c896045207a7d1",
+      "archive": "cav-runtime-natives-0.12.0-linux-arm64.tar.gz",
+      "sha256": "3b356bdfbc9cb15ded67effa55d2df0c53639adafebb9589bb2d9339855bd645",
       "lib": "libmesh_ffi.so"
     },
     "win32-x64": {
-      "archive": "cav-runtime-natives-0.11.0-win32-x64.zip",
-      "sha256": "346f29805fd52d53f6ab781b60fead21179603a42692c89990a29c4a1d033f67",
+      "archive": "cav-runtime-natives-0.12.0-win32-x64.zip",
+      "sha256": "4af554eb5ecb9a894b461df1d04ef23af063e384b2184b5e9fbc2dbff8e69754",
       "lib": "mesh_ffi.dll"
     }
   },
   "apple": {
-    "archive": "CavRuntimeFFI-0.11.0.xcframework.zip",
-    "sha256": "4796f2719591534434ef64481a2abe2a273d4a008792d0181f95f69fdfb7de44",
+    "archive": "CavRuntimeFFI-0.12.0.xcframework.zip",
+    "sha256": "cc1f4798a8acacda35eb29a2078c8570a35fae0307521d0527362d05c1a0d5f0",
     "lib": "CavRuntimeFFI.xcframework"
   }
 }

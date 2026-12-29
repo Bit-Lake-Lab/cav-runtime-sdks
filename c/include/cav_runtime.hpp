@@ -128,7 +128,7 @@ class Runtime {
     if (mesh_) cavs_mesh_close(std::exchange(mesh_, nullptr));
   }
 
-  /// The runtime library's version, such as "0.11.0".
+  /// The runtime library's version, such as "0.12.0".
   static std::string version() { return cavs_mesh_version(); }
 
   /// The C handle, for calls this wrapper does not cover.
