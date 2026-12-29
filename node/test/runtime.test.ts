@@ -107,6 +107,17 @@ describe("runtime", { skip: !haveLibrary && "no runtime library for this platfor
       assert.ok((reply.usage?.completion_tokens ?? 99) <= 8);
     });
 
+    test("decide", async () => {
+      const { answers } = await rt.decide(model, {
+        state: "I was charged twice.",
+        questions: { team: { type: "choice", criteria: ["billing", "shipping"] }, angry: { type: "noul" } },
+      });
+      assert.ok(["billing", "shipping"].includes(answers.team.choice));
+      const all = Object.values<number>(answers.team.probabilities).reduce((a, b) => a + b, 0);
+      assert.ok(Math.abs(all - 1) < 1e-3);
+      assert.ok(answers.angry.noul >= 0 && answers.angry.noul <= 1);
+    });
+
     test("the event loop keeps running during a call", async () => {
       let ticks = 0;
       const timer = setInterval(() => ticks++, 1);

@@ -104,6 +104,24 @@ public class CavRuntimeTests
     }
 
     [Fact]
+    public async Task Decide()
+    {
+        var (rt, model) = await OpenWithModel();
+        using (rt)
+        {
+            var r = await rt.DecideAsync(model, new JsonObject
+            {
+                ["state"] = "I was charged twice.",
+                ["questions"] = new JsonObject
+                {
+                    ["team"] = new JsonObject { ["type"] = "choice", ["criteria"] = new JsonArray("billing", "shipping") },
+                },
+            });
+            Assert.Contains(r["answers"]!["team"]!["choice"]!.GetValue<string>(), new[] { "billing", "shipping" });
+        }
+    }
+
+    [Fact]
     public async Task StreamStopAndCancel()
     {
         var (rt, model) = await OpenWithModel();

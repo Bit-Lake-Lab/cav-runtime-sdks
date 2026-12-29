@@ -62,6 +62,10 @@ folder (`defaultDataDir()`), or in `Runtime.open({ dataDir })`. Use your own mod
 await rt.speak("phonon-40m-en", "Hello there", { voice: "Bryony" }); // {audio: {data: <base64 WAV>}, voices}
 await rt.transcribe("parakeet-tdt-0.6b-v3", { audio: { data: wavBase64 }, timestamps: true });
 await rt.embed(model, ["first text", "second text"]);               // an embedding model from your source
+await rt.decide("smollm-135m", {                                     // no text: a probability per option
+  state: "I was charged twice.",
+  questions: { team: { type: "choice", criteria: ["billing", "shipping"] } },
+});
 await rt.deviceInfo();
 runtimeVersion();
 ```

@@ -68,6 +68,10 @@ own models with `Runtime(.init(source: ...))`: a CAVS DB repository, served or a
 try await rt.speak("phonon-40m-en", text: "Hello there", voice: "Bryony") // {audio: {data: <base64 WAV>}, voices}
 try await rt.transcribe("parakeet-tdt-0.6b-v3", request: ["audio": ["data": .string(wavBase64)]])
 try await rt.embed(model, request: ["input": "some text"])                  // an embedding model from your source
+try await rt.decide("smollm-135m", request: [                               // no text: a probability per option
+    "state": "I was charged twice.",
+    "questions": ["team": ["type": "choice", "criteria": ["billing", "shipping"]]],
+])
 try await rt.deviceInfo()
 print(cavRuntimeLibraryVersion)
 ```

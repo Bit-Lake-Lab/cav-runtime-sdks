@@ -233,6 +233,21 @@ func TestChat(t *testing.T) {
 	}
 }
 
+func TestDecide(t *testing.T) {
+	rt, model := openWithModel(t)
+	out, err := rt.Decide(model, JSON{"state": "I was charged twice.", "questions": JSON{
+		"team": JSON{"type": "choice", "criteria": []string{"billing", "shipping"}},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	answers, _ := out["answers"].(map[string]any)
+	team, _ := answers["team"].(map[string]any)
+	if c := team["choice"]; c != "billing" && c != "shipping" {
+		t.Fatalf("not one of the options: %v", out)
+	}
+}
+
 func TestStreamStopAndCancel(t *testing.T) {
 	rt, model := openWithModel(t)
 	req := ChatRequest(Message{"role": "user", "content": "Tell me a long story."})

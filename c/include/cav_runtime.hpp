@@ -197,6 +197,10 @@ class Runtime {
   std::string segment(const std::string& model, const std::string& request) {
     return call2(&cavs_mesh_segment, model, request);
   }
+  /// Typed decisions: a probability for every option, and no text generated.
+  std::string decide(const std::string& model, const std::string& request) {
+    return call2(&cavs_mesh_decide, model, request);
+  }
   std::string infer(const std::string& model, const std::string& inputs) { return call2(&cavs_mesh_infer, model, inputs); }
 
  private:

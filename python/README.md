@@ -59,6 +59,8 @@ repository, served or as a directory.
 rt.speak("phonon-40m-en", "Hello there", voice="Bryony")   # {"audio": {"data": <base64 WAV>}, "voices"}
 rt.transcribe("parakeet-tdt-0.6b-v3", {"audio": {"data": wav_base64}, "timestamps": True})
 rt.embed(model, ["first text", "second text"])            # an embedding model from your source
+rt.decide("smollm-135m", {"state": "I was charged twice.", "questions": {   # no text: a probability per option
+    "team": {"type": "choice", "criteria": ["billing", "shipping"]}}})
 rt.device_info()                          # engines, CPU, GPUs, memory
 cav_runtime.runtime_version()             # the runtime library's version
 ```

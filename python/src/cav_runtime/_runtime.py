@@ -335,6 +335,14 @@ class Runtime:
         """Interactive segmentation: an image and the points or strokes on it."""
         return self._call("cavs_mesh_segment", _enc(model), _enc(request))
 
+    def decide(self, model: str, request: Mapping[str, Any]) -> Json:
+        """Typed decisions: a probability for every option, and no text generated.
+        ``{"state": "I was charged twice.", "questions": {"team": {"type": "choice",
+        "criteria": ["billing", "shipping"]}}}`` answers ``{"answers": {"team": {"choice":
+        "billing", "probabilities": {...}, "confidence": 0.9}}}``. A question's type is
+        ``choice``, ``noul`` (yes or no) or ``score``. For decision models and chat models."""
+        return self._call("cavs_mesh_decide", _enc(model), _enc(request))
+
     def infer(self, model: str, inputs: Mapping[str, Any]) -> Json:
         """Run a tensor model (ONNX): ``{"x": {"dtype": "f32", "shape": [...], "data": [...]}}``."""
         return self._call("cavs_mesh_infer", _enc(model), _enc(inputs))

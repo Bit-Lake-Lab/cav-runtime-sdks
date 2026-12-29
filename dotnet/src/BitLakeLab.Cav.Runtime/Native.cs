@@ -91,6 +91,9 @@ internal static unsafe partial class Native
     internal static partial IntPtr cavs_mesh_embed(IntPtr mesh, string model, string request, out IntPtr err);
 
     [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
+    internal static partial IntPtr cavs_mesh_decide(IntPtr mesh, string model, string request, out IntPtr err);
+
+    [LibraryImport(Library, StringMarshalling = StringMarshalling.Utf8)]
     internal static partial IntPtr cavs_mesh_session_reset(IntPtr mesh, string session, out IntPtr err);
 
     [LibraryImport(Library)]

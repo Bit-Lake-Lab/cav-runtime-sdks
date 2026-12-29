@@ -4,6 +4,15 @@ Every package in this repository shares one version: `cav-runtime` on PyPI,
 `@bitlakelab/cav-runtime` on npm, `BitLakeLab.Cav.Runtime` on NuGet, the Swift package, the Go
 module (`go/v<version>`) and the C/C++ archives.
 
+## [Unreleased]
+
+Needs a runtime of 0.10.0 or later: the libraries of 0.9.22 have no `cavs_mesh_decide`.
+
+### Added
+
+- `decide` in every language (`Decide` in Go, `DecideAsync` in .NET): typed decisions, a
+  probability for every option and no text generated, on decision models and chat models.
+
 ## [0.3.2] - 2026-12-28
 
 The terms of the runtime binaries are final. No code change: the runtime is still 0.9.22.

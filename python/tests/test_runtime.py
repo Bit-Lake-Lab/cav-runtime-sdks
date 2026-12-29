@@ -124,6 +124,16 @@ def test_leaving_the_loop_stops_the_model(rt):
 
 
 @needs_model
+def test_decide(rt):
+    answers = rt.decide(MODEL, {"state": "I was charged twice.", "questions": {
+        "team": {"type": "choice", "criteria": ["billing", "shipping"]},
+        "angry": {"type": "noul"}}})["answers"]
+    assert answers["team"]["choice"] in ("billing", "shipping")
+    assert abs(sum(answers["team"]["probabilities"].values()) - 1) < 1e-3
+    assert 0 <= answers["angry"]["noul"] <= 1
+
+
+@needs_model
 def test_calls_from_several_threads(rt):
     errors = []
 

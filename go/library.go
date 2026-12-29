@@ -33,6 +33,7 @@ type api struct {
 	transcribe     func(mesh unsafe.Pointer, model, request string, err **byte) *byte
 	speak          func(mesh unsafe.Pointer, model, request string, err **byte) *byte
 	segment        func(mesh unsafe.Pointer, model, request string, err **byte) *byte
+	decide         func(mesh unsafe.Pointer, model, request string, err **byte) *byte
 	infer          func(mesh unsafe.Pointer, model, inputs string, err **byte) *byte
 }
 
@@ -106,6 +107,7 @@ func bind(a *api, h uintptr) (err error) {
 	reg(&a.transcribe, "cavs_mesh_transcribe")
 	reg(&a.speak, "cavs_mesh_speak")
 	reg(&a.segment, "cavs_mesh_segment")
+	reg(&a.decide, "cavs_mesh_decide")
 	reg(&a.infer, "cavs_mesh_infer")
 	return nil
 }

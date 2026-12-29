@@ -21,6 +21,10 @@ func readmeExamples(model: String, wavBase64: String) async throws {
     _ = try await rt.speak("phonon-40m-en", text: "Hello there", voice: "Bryony")
     _ = try await rt.transcribe("parakeet-tdt-0.6b-v3", request: ["audio": ["data": .string(wavBase64)]])
     _ = try await rt.embed(model, request: ["input": "some text"])
+    _ = try await rt.decide("smollm-135m", request: [
+        "state": "I was charged twice.",
+        "questions": ["team": ["type": "choice", "criteria": ["billing", "shipping"]]],
+    ])
     _ = try await rt.deviceInfo()
     print(cavRuntimeLibraryVersion)
     _ = try Runtime(.init(dataDirectory: Runtime.defaultDataDirectory))

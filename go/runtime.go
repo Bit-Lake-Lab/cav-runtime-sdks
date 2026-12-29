@@ -445,6 +445,16 @@ func (r *Runtime) Embed(model string, request JSON) (JSON, error) {
 	return r.call(model, request, r.a.embed)
 }
 
+// Decide answers typed questions with a probability for every option, and
+// generates no text: {"state": "I was charged twice.", "questions": {"team":
+// {"type": "choice", "criteria": ["billing", "shipping"]}}} answers {"answers":
+// {"team": {"choice": "billing", "probabilities": {...}, "confidence": 0.9}}}.
+// A question's type is choice, noul (yes or no) or score. For decision models
+// and chat models.
+func (r *Runtime) Decide(model string, request JSON) (JSON, error) {
+	return r.call(model, request, r.a.decide)
+}
+
 // Transcribe turns speech into text:
 // {"audio": {"data": "<base64 WAV>"}, "timestamps": true}.
 func (r *Runtime) Transcribe(model string, request JSON) (JSON, error) {

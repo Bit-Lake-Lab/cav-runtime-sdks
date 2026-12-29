@@ -77,6 +77,18 @@ final class CavRuntimeTests: XCTestCase {
         XCTAssertTrue(phases.values.contains("load"), "\(phases.values)")
     }
 
+    func testDecide() async throws {
+        let model = try XCTUnwrap(Self.model, "set CAV_RUNTIME_TEST_MODEL")
+        let rt = try Runtime(.init(dataDirectory: Self.dataDir))
+        defer { rt.close() }
+        try await rt.ensure(model)
+        let r = try await rt.decide(model, request: [
+            "state": "I was charged twice.",
+            "questions": ["team": ["type": "choice", "criteria": ["billing", "shipping"]]],
+        ])
+        XCTAssertTrue(["billing", "shipping"].contains(r["answers"]["team"]["choice"].string ?? ""))
+    }
+
     func testStreamAndStop() async throws {
         let model = try XCTUnwrap(Self.model, "set CAV_RUNTIME_TEST_MODEL")
         let rt = try Runtime(.init(dataDirectory: Self.dataDir))

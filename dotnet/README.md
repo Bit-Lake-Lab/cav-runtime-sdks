@@ -65,6 +65,11 @@ cache folder (`CavRuntime.DefaultDataDirectory`), or in
 await rt.SpeakAsync("phonon-40m-en", "Hello there", voice: "Bryony"); // {audio: {data: <base64 WAV>}, voices}
 await rt.TranscribeAsync("parakeet-tdt-0.6b-v3", new JsonObject { ["audio"] = new JsonObject { ["data"] = wavBase64 } });
 await rt.EmbedAsync(model, new JsonObject { ["input"] = "some text" }); // an embedding model from your source
+await rt.DecideAsync("smollm-135m", new JsonObject // no text: a probability per option
+{
+    ["state"] = "I was charged twice.",
+    ["questions"] = new JsonObject { ["team"] = new JsonObject { ["type"] = "choice", ["criteria"] = new JsonArray("billing", "shipping") } },
+});
 await rt.DeviceInfoAsync();
 Console.WriteLine(CavRuntime.RuntimeVersion);
 ```
