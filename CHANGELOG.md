@@ -6,7 +6,7 @@ module (`go/v<version>`) and the C/C++ archives.
 
 ## [0.4.0] - 2026-12-28
 
-The runtime is 0.11.0 (`@COMMIT@`), from 0.9.22.
+The runtime is 0.11.0 (`c316309`), from 0.9.22.
 
 ### Added
 
