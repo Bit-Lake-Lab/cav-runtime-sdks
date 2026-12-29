@@ -135,20 +135,27 @@ def test_decide(rt):
 
 @needs_model
 def test_calls_from_several_threads(rt):
-    errors = []
+    """Answered at the same time, each call gets the answer it gets alone."""
+    questions = ["Hi", "Count to five.", "Name a color.", "What is the sea?"]
+    together = {}
 
-    def ask():
+    def ask(question):
+        reply = rt.chat(MODEL, [{"role": "user", "content": question}], max_tokens=16, temperature=0)
+        return reply["choices"][0]["message"]["content"]
+
+    def run(question):
         try:
-            rt.chat(MODEL, [{"role": "user", "content": "Hi"}], max_tokens=4, temperature=0)
+            together[question] = ask(question)
         except Exception as e:  # pragma: no cover
-            errors.append(e)
+            together[question] = e
 
-    threads = [threading.Thread(target=ask) for _ in range(3)]
+    alone = {q: ask(q) for q in questions}
+    threads = [threading.Thread(target=run, args=(q,)) for q in questions]
     for t in threads:
         t.start()
     for t in threads:
         t.join()
-    assert errors == []
+    assert together == alone
 
 
 @needs_model

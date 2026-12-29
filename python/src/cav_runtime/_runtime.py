@@ -25,7 +25,7 @@ Messages = Sequence[Mapping[str, Any]]
 
 
 def runtime_version() -> str:
-    """The version of the runtime library this package loads (for instance ``0.11.0``)."""
+    """The version of the runtime library this package loads (for instance ``0.12.0``)."""
     v = _native.lib().cavs_mesh_version()
     return v.decode("utf-8") if v else ""
 
