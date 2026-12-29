@@ -20,6 +20,11 @@ export interface ChatRequest {
   stop?: string | string[];
   tools?: Json[];
   tool_choice?: unknown;
+  /**
+   * Holds the answer to JSON: `{type: "json_object"}`, or `{type: "json_schema", json_schema: {name, schema, strict}}`.
+   * The answer is whole JSON unless `finish_reason` is `length`.
+   */
+  response_format?: Json;
   /** An id you pick: the engine keeps this conversation's context so the next turn computes only what is new. */
   session?: string;
   /** A model's thinking mode; the thoughts come back in `message.reasoning_content`. */

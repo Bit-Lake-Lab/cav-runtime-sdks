@@ -9,7 +9,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
-    <CavVersion Condition="'$(CavVersion)' == ''">0.3.2</CavVersion>
+    <CavVersion Condition="'$(CavVersion)' == ''">0.4.0</CavVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="BitLakeLab.Cav.Runtime" Version="$(CavVersion)" />

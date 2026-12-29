@@ -7,7 +7,7 @@ sent to a server.
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/Bit-Lake-Lab/cav-runtime-sdks", from: "0.3.2"),
+.package(url: "https://github.com/Bit-Lake-Lab/cav-runtime-sdks", from: "0.4.0"),
 // and in your target:
 .product(name: "CavRuntime", package: "cav-runtime-sdks"),
 ```
@@ -61,6 +61,13 @@ print(try await rt.license("smollm-135m") ?? "")
 Ollama and Hugging Face, converted on the device. Models are cached in the app's Caches
 folder (`Runtime.defaultDataDirectory`), or in `Runtime(.init(dataDirectory: ...))`. Use your
 own models with `Runtime(.init(source: ...))`: a CAVS DB repository, served or as a directory.
+
+## Answers in JSON
+
+Add `response_format` to a chat request to hold the answer to a JSON Schema:
+`{"type": "json_schema", "json_schema": {"name": "person", "strict": true, "schema": {...}}}`,
+or `{"type": "json_object"}` for any object. The answer is whole JSON unless `finish_reason` is
+`length`.
 
 ## More
 

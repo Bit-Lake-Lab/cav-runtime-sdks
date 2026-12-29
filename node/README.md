@@ -56,6 +56,13 @@ Ollama and Hugging Face, converted on the device. Models are cached in the user'
 folder (`defaultDataDir()`), or in `Runtime.open({ dataDir })`. Use your own models with
 `Runtime.open({ source })`: a CAVS DB repository, served or as a directory.
 
+## Answers in JSON
+
+Add `response_format` to a chat request to hold the answer to a JSON Schema:
+`{"type": "json_schema", "json_schema": {"name": "person", "strict": true, "schema": {...}}}`,
+or `{"type": "json_object"}` for any object. The answer is whole JSON unless `finish_reason` is
+`length`.
+
 ## More
 
 ```ts

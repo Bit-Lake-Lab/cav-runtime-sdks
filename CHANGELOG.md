@@ -4,14 +4,26 @@ Every package in this repository shares one version: `cav-runtime` on PyPI,
 `@bitlakelab/cav-runtime` on npm, `BitLakeLab.Cav.Runtime` on NuGet, the Swift package, the Go
 module (`go/v<version>`) and the C/C++ archives.
 
-## [Unreleased]
+## [0.4.0] - 2026-12-28
 
-Needs a runtime of 0.10.0 or later: the libraries of 0.9.22 have no `cavs_mesh_decide`.
+The runtime is 0.11.0 (`@COMMIT@`), from 0.9.22.
 
 ### Added
 
 - `decide` in every language (`Decide` in Go, `DecideAsync` in .NET): typed decisions, a
   probability for every option and no text generated, on decision models and chat models.
+- Chat answers held to JSON: `response_format` in the request, `{"type": "json_object"}` or
+  `{"type": "json_schema", "json_schema": {"name", "schema", "strict"}}`. The answer is whole
+  JSON unless `max_tokens` or the context ends first (`finish_reason` `length`). With `strict`, a
+  schema with a keyword that cannot be held (`pattern`, `uniqueItems`...) is refused.
+- Functions with `"strict": true`: a call's arguments fit the function's `parameters`, on the
+  models that write their calls as JSON after a marker (Qwen, Hermes, Mistral). On the others it
+  changes nothing.
+
+### Fixed
+
+- Removing or updating a model gives back all of its disk space. A copy of the model's file was
+  left behind.
 
 ## [0.3.2] - 2026-12-28
 

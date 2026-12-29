@@ -53,6 +53,13 @@ device. Models are cached in the user's cache folder (`cav_runtime.default_data_
 in `Runtime(data_dir=...)`. Use your own models with `Runtime(source=...)`: a CAVS DB
 repository, served or as a directory.
 
+## Answers in JSON
+
+Add `response_format` to a chat request to hold the answer to a JSON Schema:
+`{"type": "json_schema", "json_schema": {"name": "person", "strict": true, "schema": {...}}}`,
+or `{"type": "json_object"}` for any object. The answer is whole JSON unless `finish_reason` is
+`length`.
+
 ## More
 
 ```python

@@ -12,7 +12,7 @@ from ._native import LIBRARY_ENV, library_path
 from ._runtime import DEFAULT_CATALOG, ChatStream, Runtime, default_data_dir, runtime_version
 from .errors import CancelledError, CavRuntimeError
 
-__version__ = "0.3.2"
+__version__ = "0.4.0"
 
 __all__ = [
     "DEFAULT_CATALOG",
