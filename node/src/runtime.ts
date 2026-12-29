@@ -13,7 +13,7 @@ import type { ChatMessage, ChatRequest, ChatResponse, EnsureResult, Json, Progre
  */
 export const DEFAULT_CATALOG = "https://cavchat-api.bitlakelab.com/v1/models/catalog";
 
-/** The version of the runtime library this package loads (for instance `0.9.22`). */
+/** The version of the runtime library this package loads (for instance `0.11.0`). */
 export function runtimeVersion(): string {
   return fns().version() as string;
 }
@@ -349,6 +349,16 @@ export class Runtime {
   /** Interactive segmentation: an image and the points or strokes on it. */
   segment(model: string, request: Json): Promise<Json> {
     return this.call(fns().segment, model, JSON.stringify(request));
+  }
+
+  /**
+   * Typed decisions: a probability for every option, and no text generated.
+   * `{state: "I was charged twice.", questions: {team: {type: "choice", criteria: ["billing", "shipping"]}}}`
+   * answers `{answers: {team: {choice: "billing", probabilities: {...}, confidence: 0.9}}}`. A question's
+   * type is `choice`, `noul` (yes or no) or `score`. For decision models and chat models.
+   */
+  decide(model: string, request: Json): Promise<Json> {
+    return this.call(fns().decide, model, JSON.stringify(request));
   }
 
   /** Run a tensor model (ONNX): `{x: {dtype: "f32", shape: [...], data: [...]}}`. */

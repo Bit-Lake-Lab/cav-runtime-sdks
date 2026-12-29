@@ -94,12 +94,23 @@ Ollama and Hugging Face, converted on the device. Models are cached in the user'
 folder (`DefaultDataDir()`), or in `Options.DataDir`. Use your own models with
 `Options.Source`: a CAVS DB repository, served or as a directory.
 
+## Answers in JSON
+
+Add `response_format` to a chat request to hold the answer to a JSON Schema:
+`{"type": "json_schema", "json_schema": {"name": "person", "strict": true, "schema": {...}}}`,
+or `{"type": "json_object"}` for any object. The answer is whole JSON unless `finish_reason` is
+`length`.
+
 ## More
 
 ```go
 rt.Speak("phonon-40m-en", "Hello there", &cavruntime.SpeakOptions{Voice: "Bryony"}) // {audio: {data: <base64 WAV>}, voices}
 rt.Transcribe("parakeet-tdt-0.6b-v3", cavruntime.JSON{"audio": cavruntime.JSON{"data": wavBase64}})
 rt.Embed(model, cavruntime.JSON{"input": "some text"}) // an embedding model from your source
+rt.Decide("smollm-135m", cavruntime.JSON{ // no text: a probability per option
+	"state":     "I was charged twice.",
+	"questions": cavruntime.JSON{"team": cavruntime.JSON{"type": "choice", "criteria": []string{"billing", "shipping"}}},
+})
 rt.DeviceInfo()
 cavruntime.RuntimeLibraryVersion()
 ```

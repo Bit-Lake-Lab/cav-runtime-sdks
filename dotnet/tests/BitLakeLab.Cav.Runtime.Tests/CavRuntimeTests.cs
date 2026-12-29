@@ -22,8 +22,8 @@ public class CavRuntimeTests
     [Fact]
     public void Versions()
     {
-        Assert.Equal("0.3.2", CavRuntime.Version);
-        Assert.StartsWith("0.9.", CavRuntime.RuntimeVersion);
+        Assert.Equal("0.4.0", CavRuntime.Version);
+        Assert.StartsWith("0.11.", CavRuntime.RuntimeVersion);
     }
 
     [Fact]
@@ -100,6 +100,24 @@ public class CavRuntimeTests
             var req = CavRuntime.ChatRequest(CavRuntime.Message("user", "Say hello."));
             req["max_tokens"] = 12;
             Assert.NotEmpty(Text(await rt.ChatAsync(model, req)));
+        }
+    }
+
+    [Fact]
+    public async Task Decide()
+    {
+        var (rt, model) = await OpenWithModel();
+        using (rt)
+        {
+            var r = await rt.DecideAsync(model, new JsonObject
+            {
+                ["state"] = "I was charged twice.",
+                ["questions"] = new JsonObject
+                {
+                    ["team"] = new JsonObject { ["type"] = "choice", ["criteria"] = new JsonArray("billing", "shipping") },
+                },
+            });
+            Assert.Contains(r["answers"]!["team"]!["choice"]!.GetValue<string>(), new[] { "billing", "shipping" });
         }
     }
 

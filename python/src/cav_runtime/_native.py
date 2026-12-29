@@ -60,6 +60,7 @@ def _declare(lib: ctypes.CDLL) -> None:
         "cavs_mesh_transcribe": (c_void_p, [c_void_p, c_char_p, c_char_p, err]),
         "cavs_mesh_speak": (c_void_p, [c_void_p, c_char_p, c_char_p, err]),
         "cavs_mesh_segment": (c_void_p, [c_void_p, c_char_p, c_char_p, err]),
+        "cavs_mesh_decide": (c_void_p, [c_void_p, c_char_p, c_char_p, err]),
     }
     for name, (restype, argtypes) in sigs.items():
         fn = getattr(lib, name)

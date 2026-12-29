@@ -128,7 +128,7 @@ class Runtime {
     if (mesh_) cavs_mesh_close(std::exchange(mesh_, nullptr));
   }
 
-  /// The runtime library's version, such as "0.9.22".
+  /// The runtime library's version, such as "0.11.0".
   static std::string version() { return cavs_mesh_version(); }
 
   /// The C handle, for calls this wrapper does not cover.
@@ -196,6 +196,10 @@ class Runtime {
   std::string speak(const std::string& model, const std::string& request) { return call2(&cavs_mesh_speak, model, request); }
   std::string segment(const std::string& model, const std::string& request) {
     return call2(&cavs_mesh_segment, model, request);
+  }
+  /// Typed decisions: a probability for every option, and no text generated.
+  std::string decide(const std::string& model, const std::string& request) {
+    return call2(&cavs_mesh_decide, model, request);
   }
   std::string infer(const std::string& model, const std::string& inputs) { return call2(&cavs_mesh_infer, model, inputs); }
 

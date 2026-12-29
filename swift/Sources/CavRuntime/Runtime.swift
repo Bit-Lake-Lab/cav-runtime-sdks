@@ -2,9 +2,9 @@ import CavRuntimeFFI
 import Foundation
 
 /// The SDK's version.
-public let cavRuntimeSDKVersion = "0.3.2"
+public let cavRuntimeSDKVersion = "0.4.0"
 
-/// The version of the runtime library inside the package (for instance `0.9.22`).
+/// The version of the runtime library inside the package (for instance `0.11.0`).
 public var cavRuntimeLibraryVersion: String { String(cString: cavs_mesh_version()) }
 
 /// An open runtime: models made ready on this device and run on its CPU or GPU.
@@ -324,6 +324,15 @@ public final class Runtime: @unchecked Sendable {
     public func segment(_ model: String, request: JSON) async throws -> JSON {
         let text = request.encoded()
         return try await call { cavs_mesh_segment($0, model, text, $1) }
+    }
+
+    /// Typed decisions: a probability for every option, and no text generated.
+    /// `["state": "I was charged twice.", "questions": ["team": ["type": "choice", "criteria": ["billing", "shipping"]]]]`
+    /// answers `{"answers": {"team": {"choice": "billing", "probabilities": {...}, "confidence": 0.9}}}`.
+    /// A question's type is `choice`, `noul` (yes or no) or `score`. For decision models and chat models.
+    public func decide(_ model: String, request: JSON) async throws -> JSON {
+        let text = request.encoded()
+        return try await call { cavs_mesh_decide($0, model, text, $1) }
     }
 
     /// Runs a tensor model (ONNX): `["x": ["dtype": "f32", "shape": [...], "data": [...]]]`.

@@ -70,9 +70,9 @@ public sealed class CavRuntime : IDisposable
     public const string DefaultCatalog = "https://cavchat-api.bitlakelab.com/v1/models/catalog";
 
     /// <summary>This SDK's version.</summary>
-    public const string Version = "0.3.2";
+    public const string Version = "0.4.0";
 
-    /// <summary>The version of the runtime library this package loads (for instance 0.9.22).</summary>
+    /// <summary>The version of the runtime library this package loads (for instance 0.11.0).</summary>
     public static string RuntimeVersion
     {
         get
@@ -388,6 +388,14 @@ public sealed class CavRuntime : IDisposable
 
     /// <summary>Interactive segmentation: an image and the points or strokes on it.</summary>
     public Task<JsonObject> SegmentAsync(string model, JsonObject request) => With(model, request, Native.cavs_mesh_segment);
+
+    /// <summary>
+    /// Typed decisions: a probability for every option, and no text generated.
+    /// {"state": "I was charged twice.", "questions": {"team": {"type": "choice", "criteria": ["billing", "shipping"]}}}
+    /// answers {"answers": {"team": {"choice": "billing", "probabilities": {...}, "confidence": 0.9}}}.
+    /// A question's type is choice, noul (yes or no) or score. For decision models and chat models.
+    /// </summary>
+    public Task<JsonObject> DecideAsync(string model, JsonObject request) => With(model, request, Native.cavs_mesh_decide);
 
     /// <summary>Runs a tensor model (ONNX): {"x": {"dtype": "f32", "shape": [...], "data": [...]}}.</summary>
     public Task<JsonObject> InferAsync(string model, JsonObject inputs) => With(model, inputs, Native.cavs_mesh_infer);

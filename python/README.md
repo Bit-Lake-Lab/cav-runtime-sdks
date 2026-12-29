@@ -53,12 +53,21 @@ device. Models are cached in the user's cache folder (`cav_runtime.default_data_
 in `Runtime(data_dir=...)`. Use your own models with `Runtime(source=...)`: a CAVS DB
 repository, served or as a directory.
 
+## Answers in JSON
+
+Add `response_format` to a chat request to hold the answer to a JSON Schema:
+`{"type": "json_schema", "json_schema": {"name": "person", "strict": true, "schema": {...}}}`,
+or `{"type": "json_object"}` for any object. The answer is whole JSON unless `finish_reason` is
+`length`.
+
 ## More
 
 ```python
 rt.speak("phonon-40m-en", "Hello there", voice="Bryony")   # {"audio": {"data": <base64 WAV>}, "voices"}
 rt.transcribe("parakeet-tdt-0.6b-v3", {"audio": {"data": wav_base64}, "timestamps": True})
 rt.embed(model, ["first text", "second text"])            # an embedding model from your source
+rt.decide("smollm-135m", {"state": "I was charged twice.", "questions": {   # no text: a probability per option
+    "team": {"type": "choice", "criteria": ["billing", "shipping"]}}})
 rt.device_info()                          # engines, CPU, GPUs, memory
 cav_runtime.runtime_version()             # the runtime library's version
 ```

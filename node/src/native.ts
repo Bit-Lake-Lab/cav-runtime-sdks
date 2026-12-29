@@ -88,6 +88,7 @@ function declare(lib: ReturnType<typeof koffi.load>) {
     ),
     speak: lib.func("void *cavs_mesh_speak(void *mesh, const char *model, const char *request, _Out_ void **err)"),
     segment: lib.func("void *cavs_mesh_segment(void *mesh, const char *model, const char *request, _Out_ void **err)"),
+    decide: lib.func("void *cavs_mesh_decide(void *mesh, const char *model, const char *request, _Out_ void **err)"),
   };
 }
 

@@ -13,8 +13,8 @@ final class CavRuntimeTests: XCTestCase {
     }()
 
     func testVersions() {
-        XCTAssertEqual(cavRuntimeSDKVersion, "0.3.2")
-        XCTAssertTrue(cavRuntimeLibraryVersion.hasPrefix("0.9."), cavRuntimeLibraryVersion)
+        XCTAssertEqual(cavRuntimeSDKVersion, "0.4.0")
+        XCTAssertTrue(cavRuntimeLibraryVersion.hasPrefix("0.11."), cavRuntimeLibraryVersion)
     }
 
     func testJSONRoundTrip() throws {
@@ -75,6 +75,18 @@ final class CavRuntimeTests: XCTestCase {
         let reply = try await rt.chat(model, messages: [["role": "user", "content": "Say hello."]], parameters: ["max_tokens": 12])
         XCTAssertFalse((reply["choices"][0]["message"]["content"].string ?? "").isEmpty)
         XCTAssertTrue(phases.values.contains("load"), "\(phases.values)")
+    }
+
+    func testDecide() async throws {
+        let model = try XCTUnwrap(Self.model, "set CAV_RUNTIME_TEST_MODEL")
+        let rt = try Runtime(.init(dataDirectory: Self.dataDir))
+        defer { rt.close() }
+        try await rt.ensure(model)
+        let r = try await rt.decide(model, request: [
+            "state": "I was charged twice.",
+            "questions": ["team": ["type": "choice", "criteria": ["billing", "shipping"]]],
+        ])
+        XCTAssertTrue(["billing", "shipping"].contains(r["answers"]["team"]["choice"].string ?? ""))
     }
 
     func testStreamAndStop() async throws {

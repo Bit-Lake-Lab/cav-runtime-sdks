@@ -7,7 +7,7 @@ sent to a server.
 
 ```swift
 // Package.swift
-.package(url: "https://github.com/Bit-Lake-Lab/cav-runtime-sdks", from: "0.3.2"),
+.package(url: "https://github.com/Bit-Lake-Lab/cav-runtime-sdks", from: "0.4.0"),
 // and in your target:
 .product(name: "CavRuntime", package: "cav-runtime-sdks"),
 ```
@@ -62,12 +62,23 @@ Ollama and Hugging Face, converted on the device. Models are cached in the app's
 folder (`Runtime.defaultDataDirectory`), or in `Runtime(.init(dataDirectory: ...))`. Use your
 own models with `Runtime(.init(source: ...))`: a CAVS DB repository, served or as a directory.
 
+## Answers in JSON
+
+Add `response_format` to a chat request to hold the answer to a JSON Schema:
+`{"type": "json_schema", "json_schema": {"name": "person", "strict": true, "schema": {...}}}`,
+or `{"type": "json_object"}` for any object. The answer is whole JSON unless `finish_reason` is
+`length`.
+
 ## More
 
 ```swift
 try await rt.speak("phonon-40m-en", text: "Hello there", voice: "Bryony") // {audio: {data: <base64 WAV>}, voices}
 try await rt.transcribe("parakeet-tdt-0.6b-v3", request: ["audio": ["data": .string(wavBase64)]])
 try await rt.embed(model, request: ["input": "some text"])                  // an embedding model from your source
+try await rt.decide("smollm-135m", request: [                               // no text: a probability per option
+    "state": "I was charged twice.",
+    "questions": ["team": ["type": "choice", "criteria": ["billing", "shipping"]]],
+])
 try await rt.deviceInfo()
 print(cavRuntimeLibraryVersion)
 ```

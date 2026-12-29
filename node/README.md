@@ -56,12 +56,23 @@ Ollama and Hugging Face, converted on the device. Models are cached in the user'
 folder (`defaultDataDir()`), or in `Runtime.open({ dataDir })`. Use your own models with
 `Runtime.open({ source })`: a CAVS DB repository, served or as a directory.
 
+## Answers in JSON
+
+Add `response_format` to a chat request to hold the answer to a JSON Schema:
+`{"type": "json_schema", "json_schema": {"name": "person", "strict": true, "schema": {...}}}`,
+or `{"type": "json_object"}` for any object. The answer is whole JSON unless `finish_reason` is
+`length`.
+
 ## More
 
 ```ts
 await rt.speak("phonon-40m-en", "Hello there", { voice: "Bryony" }); // {audio: {data: <base64 WAV>}, voices}
 await rt.transcribe("parakeet-tdt-0.6b-v3", { audio: { data: wavBase64 }, timestamps: true });
 await rt.embed(model, ["first text", "second text"]);               // an embedding model from your source
+await rt.decide("smollm-135m", {                                     // no text: a probability per option
+  state: "I was charged twice.",
+  questions: { team: { type: "choice", criteria: ["billing", "shipping"] } },
+});
 await rt.deviceInfo();
 runtimeVersion();
 ```

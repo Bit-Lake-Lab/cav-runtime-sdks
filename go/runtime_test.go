@@ -140,7 +140,7 @@ func TestOpenAndCalls(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.HasPrefix(v, "0.9.") {
+	if !strings.HasPrefix(v, "0.11.") {
 		t.Fatalf("runtime version %q", v)
 	}
 	rt, err := Open(Options{DataDir: dataDir(t, "open")})
@@ -230,6 +230,21 @@ func TestChat(t *testing.T) {
 	}
 	if text, _ := content(resp); text == "" {
 		t.Fatalf("empty answer: %v", resp)
+	}
+}
+
+func TestDecide(t *testing.T) {
+	rt, model := openWithModel(t)
+	out, err := rt.Decide(model, JSON{"state": "I was charged twice.", "questions": JSON{
+		"team": JSON{"type": "choice", "criteria": []string{"billing", "shipping"}},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	answers, _ := out["answers"].(map[string]any)
+	team, _ := answers["team"].(map[string]any)
+	if c := team["choice"]; c != "billing" && c != "shipping" {
+		t.Fatalf("not one of the options: %v", out)
 	}
 }
 

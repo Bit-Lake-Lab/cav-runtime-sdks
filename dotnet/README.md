@@ -59,12 +59,24 @@ cache folder (`CavRuntime.DefaultDataDirectory`), or in
 `new CavRuntimeOptions { DataDirectory = ... }`. Use your own models with
 `new CavRuntimeOptions { Source = ... }`: a CAVS DB repository, served or as a directory.
 
+## Answers in JSON
+
+Add `response_format` to a chat request to hold the answer to a JSON Schema:
+`{"type": "json_schema", "json_schema": {"name": "person", "strict": true, "schema": {...}}}`,
+or `{"type": "json_object"}` for any object. The answer is whole JSON unless `finish_reason` is
+`length`.
+
 ## More
 
 ```csharp
 await rt.SpeakAsync("phonon-40m-en", "Hello there", voice: "Bryony"); // {audio: {data: <base64 WAV>}, voices}
 await rt.TranscribeAsync("parakeet-tdt-0.6b-v3", new JsonObject { ["audio"] = new JsonObject { ["data"] = wavBase64 } });
 await rt.EmbedAsync(model, new JsonObject { ["input"] = "some text" }); // an embedding model from your source
+await rt.DecideAsync("smollm-135m", new JsonObject // no text: a probability per option
+{
+    ["state"] = "I was charged twice.",
+    ["questions"] = new JsonObject { ["team"] = new JsonObject { ["type"] = "choice", ["criteria"] = new JsonArray("billing", "shipping") } },
+});
 await rt.DeviceInfoAsync();
 Console.WriteLine(CavRuntime.RuntimeVersion);
 ```

@@ -11,7 +11,7 @@
     <RootNamespace>BitLakeLab.Cav.Runtime</RootNamespace>
 
     <PackageId>BitLakeLab.Cav.Runtime</PackageId>
-    <Version>0.3.2</Version>
+    <Version>0.4.0</Version>
     <Authors>Bit Lake Lab</Authors>
     <Company>Bit Lake Lab LLC</Company>
     <Copyright>Copyright 2026 Bit Lake Lab LLC</Copyright>
