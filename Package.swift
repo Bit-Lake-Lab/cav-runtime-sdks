@@ -6,8 +6,8 @@
 import Foundation
 import PackageDescription
 
-let runtimeVersion = "0.12.0"
-let ffiChecksum = "cc1f4798a8acacda35eb29a2078c8570a35fae0307521d0527362d05c1a0d5f0"
+let runtimeVersion = "0.13.0"
+let ffiChecksum = "c154325c8a4c781637ee556d483d8eed1251085e83a4475950d22cffbb6c83f8"
 
 // For work on the SDK itself: an XCFramework unpacked at swift/CavRuntimeFFI.xcframework
 // is used instead of the release's.

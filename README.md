@@ -9,7 +9,7 @@ segmentation. Nothing is sent to a server to compute an answer.
 |---|---|---|
 | Python 3.9+ | [`cav-runtime`](python/) on PyPI | `pip install cav-runtime` |
 | Node.js 20+ | [`@bitlakelab/cav-runtime`](node/) on npm | `npm install @bitlakelab/cav-runtime` |
-| Swift 5.9+ (macOS 13+, iOS 15+) | [`CavRuntime`](swift/), a Swift package | `.package(url: "https://github.com/Bit-Lake-Lab/cav-runtime-sdks", from: "0.5.0")` |
+| Swift 5.9+ (macOS 13+, iOS 15+) | [`CavRuntime`](swift/), a Swift package | `.package(url: "https://github.com/Bit-Lake-Lab/cav-runtime-sdks", from: "0.6.0")` |
 | Go 1.25+ | [`github.com/Bit-Lake-Lab/cav-runtime-sdks/go`](go/) | `go get github.com/Bit-Lake-Lab/cav-runtime-sdks/go` |
 | .NET 8+ | [`BitLakeLab.Cav.Runtime`](dotnet/) on NuGet | `dotnet add package BitLakeLab.Cav.Runtime` |
 | C, C++17 | [`cav-runtime-c-<version>-<platform>`](c/) archives on the [releases](https://github.com/Bit-Lake-Lab/cav-runtime-sdks/releases) | download, then `find_package(cav-runtime)` |
@@ -120,7 +120,7 @@ directory (the `source` option).
 
 - **One runtime per data folder.** The runtime locks its data folder; open it once per process
   and share it. Calls can run from several threads at once, in every language.
-  Those to the same model are answered at the same time, up to eight of them; each takes memory
+  Those to the same model are answered at the same time, up to sixteen of them; each takes memory
   for its own conversation.
 - **The first `ensure` downloads.** Later ones load from the cache, offline too.
 - **Errors carry a code**: `MESH-E-NO-SPACE`, `MESH-E-SOURCE-UNREACHABLE`,

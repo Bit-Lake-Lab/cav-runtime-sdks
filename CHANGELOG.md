@@ -4,6 +4,30 @@ Every package in this repository shares one version: `cav-runtime` on PyPI,
 `@bitlakelab/cav-runtime` on npm, `BitLakeLab.Cav.Runtime` on NuGet, the Swift package, the Go
 module (`go/v<version>`) and the C/C++ archives.
 
+## [0.6.0] - 2026-12-30
+
+The runtime is 0.13.0 (`c7aa4f3`), from 0.12.0. No API change.
+
+### Added
+
+- A small model of the same family can guess a large one's words ahead, for one answer at a
+  time: `engine_args` `{"draft_model": "<its name>"}`. The answers do not change. It is
+  for large models (27B with a 0.8B); a mixture of experts gains nothing.
+- Conversations kept on disk after a model is unloaded, and read back instead of computed:
+  `engine_args` `{"saved_sessions": "<folder>"}`. Off unless asked: the files hold what was said.
+- On Apple GPUs, a conversation in about half the memory: `engine_args` `{"cache": "bytes"}`.
+
+### Changed
+
+- Several answers at once on an Apple GPU come about twice as fast in all, and up to sixteen
+  calls share the work instead of eight. One call alone is as it was.
+- Converting a model to Q2_K to Q6_K on the device takes half the time or less.
+- Models made of many small parts download several times as fast from a static host.
+
+### Fixed
+
+- A data folder closed and opened again at once could be refused as in use by another process.
+
 ## [0.5.0] - 2026-12-29
 
 The runtime is 0.12.0 (`2490647`), from 0.11.0. No API change.
