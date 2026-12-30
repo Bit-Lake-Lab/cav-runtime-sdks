@@ -140,7 +140,7 @@ func TestOpenAndCalls(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.HasPrefix(v, "0.12.") {
+	if !strings.HasPrefix(v, "0.13.") {
 		t.Fatalf("runtime version %q", v)
 	}
 	rt, err := Open(Options{DataDir: dataDir(t, "open")})

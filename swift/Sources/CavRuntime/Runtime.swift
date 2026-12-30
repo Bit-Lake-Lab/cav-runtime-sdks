@@ -2,9 +2,9 @@ import CavRuntimeFFI
 import Foundation
 
 /// The SDK's version.
-public let cavRuntimeSDKVersion = "0.5.0"
+public let cavRuntimeSDKVersion = "0.6.0"
 
-/// The version of the runtime library inside the package (for instance `0.12.0`).
+/// The version of the runtime library inside the package (for instance `0.13.0`).
 public var cavRuntimeLibraryVersion: String { String(cString: cavs_mesh_version()) }
 
 /// An open runtime: models made ready on this device and run on its CPU or GPU.
